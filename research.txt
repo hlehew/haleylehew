@@ -1,0 +1,21 @@
+# Research publications and presentations
+#
+# How to edit this file:
+# - A line ending in ":" is a heading (e.g., "Journal Publications:").
+#   Headings appear on the site in the order they're listed here.
+# - Put each entry on its own line under its heading.
+# - Lines starting with # are ignored (like this one).
+# - Wrap text in *asterisks* to italicize it (e.g., a journal title).
+# - A web address (https://...) at the end of a line becomes a "Link" button.
+# - "Lehew, H." / "Lehew H" is shown in bold automatically.
+# - Headings with no entries are hidden.
+
+Journal Publications:
+
+Mele, A., Serrano, A., Zabala-Rodriguez, M.C., Evangelista, B.A., Lehew, H., Kovacevic, J., Taylor, M., Tatulian, S.A. and Teter, K. (2026), Protein disulfide isomerase dissolves and detoxifies oligomeric assemblies of amyloid beta peptide. *FEBS Lett.* https://doi.org/10.1002/1873-3468.70311
+
+Kocher MR, Waltz J, Collins H, Schoepf UJ, Tran T, Guruvadoo K, Lehew H, Kabakus IM, Akkaya S, McBee MP, Gregg D, Zahergivar A, Burt JR. (2021), Normative Values of Pediatric Thoracic Aortic Diameters Indexed to Body Surface Area Using Computed Tomography. *J Thorac Imaging.* https://doi.org/10.1097/rti.0000000000000623
+
+Poster Presentations:
+
+Lehew, H., Habib, A., Berger, M., Ohiomoba, O., Evans, M.L., and Brennan, K. (2027), Tinkering Together: Reflections on a High School AI-Assisted Coding Workshop. Accepted for poster presentation at the ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027), Sacramento, CA, February 17-20, 2027. Extended abstract in conference proceedings.

@@ -411,3 +411,57 @@ h1 {
     align-items: flex-start;
   }
 }
+
+.research-heading {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin-bottom: 2rem;
+}
+
+.research-group + .research-group {
+  margin-top: 2.5rem;
+}
+
+.research-group h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.research-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.research-list li {
+  padding: 1rem 1.25rem;
+  padding-left: 2.25rem;
+  text-indent: -1rem;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+}
+
+.research-list strong {
+  color: var(--text);
+}
+
+.research-link {
+  display: inline-block;
+  text-indent: 0;
+  margin-left: 0.25rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.research-link:hover,
+.research-link:focus-visible {
+  color: var(--text);
+}

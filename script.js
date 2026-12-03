@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  loadResearch();
+
   try {
     const response = await fetch("content.txt");
     if (!response.ok) {
@@ -20,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const primaryLinks = content["Primary links"] || [];
     if (primaryLinks[0]) setText("primary-link-1", primaryLinks[0]);
     if (primaryLinks[1]) setText("primary-link-2", primaryLinks[1]);
+    if (primaryLinks[2]) setText("primary-link-3", primaryLinks[2]);
 
     const workItems = content.workItems || [];
     for (let i = 0; i < workItems.length; i += 1) {
@@ -181,4 +184,72 @@ function parseContent(rawText) {
   }
 
   return normalized;
+}
+
+async function loadResearch() {
+  try {
+    const response = await fetch("research.txt");
+    if (!response.ok) throw new Error(`Failed to load research.txt: ${response.status}`);
+
+    // Any line ending in ":" starts a new group; lines below it are entries.
+    const groups = [];
+    let current = null;
+
+    for (const raw of (await response.text()).split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith("#")) continue;
+      if (line.endsWith(":")) {
+        current = { heading: line.slice(0, -1), entries: [] };
+        groups.push(current);
+      } else if (current) {
+        current.entries.push(line);
+      }
+    }
+
+    const filled = groups.filter((group) => group.entries.length > 0);
+    const container = document.getElementById("research-groups");
+    if (!container || filled.length === 0) return;
+
+    container.innerHTML = filled
+      .map(
+        (group) => `
+          <div class="research-group">
+            <h3>${escapeHTML(group.heading)}</h3>
+            <ul class="research-list">${group.entries.map(formatCitation).join("")}</ul>
+          </div>`
+      )
+      .join("");
+
+    document.getElementById("research").hidden = false;
+    document.getElementById("nav-research").hidden = false;
+  } catch (error) {
+    console.warn("Research could not be loaded from research.txt:", error);
+  }
+}
+
+function formatCitation(entry) {
+  let url = "";
+  const urlMatch = entry.match(/\s(https?:\/\/\S+)$/);
+  if (urlMatch) {
+    url = urlMatch[1];
+    entry = entry.slice(0, urlMatch.index);
+  }
+
+  const text = escapeHTML(entry)
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/Lehew,? H\b\.?/g, (name) => `<strong>${name}</strong>`);
+
+  const link = url
+    ? ` <a class="research-link" href="${escapeHTML(url)}" target="_blank" rel="noreferrer">Link</a>`
+    : "";
+
+  return `<li>${text}${link}</li>`;
+}
+
+function escapeHTML(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

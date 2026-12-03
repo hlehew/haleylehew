@@ -6,7 +6,7 @@ Hi, I'm Haley!
 Hero description:
 I'm an educator and researcher.
 Currently, I research K-12 computer science education at Harvard's <a href="https://creativecomputing.gse.harvard.edu/" style="color: #b38d86; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; font-weight: 600;">Creative Computing Lab</a>.
-I also help facilitate a course about constructionism called <a href="https://kbrennan.scholars.harvard.edu/courses#t550" style="color: #b38d86; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; font-weight: 600;">Designing for Learning by Creating</a>.
+I'm also a teaching fellow for a course about constructionism called <a href="https://kbrennan.scholars.harvard.edu/courses#t550" style="color: #b38d86; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; font-weight: 600;">Designing for Learning by Creating</a>.
 
 Primary links:
 Check out my current obsessions
