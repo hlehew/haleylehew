@@ -105,10 +105,24 @@
   .links { list-style: none; padding: 0; font-size: 18px; }
   .links li { margin-bottom: 8px; }
   .back { display: none; }
+  /* Research: one entry per paper, title large, full citation underneath */
+  .paper { padding: 0 0 18px; }
+  .paper + .paper { padding-top: 18px; border-top: 2px dashed var(--pink-soft); }
+  .paper h3 { font-size: clamp(18px, min(1.7vw, 2.7vh), 22px); line-height: 1.2; margin-bottom: 8px; }
+  .cite { margin: 0; font-size: 11px; line-height: 1.38; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .tag { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--blue); border-radius: 999px; background: var(--page);
+    font-size: 11px; font-weight: 700; letter-spacing: .02em; transform: rotate(-1.5deg); }
+  .tag:nth-child(even) { transform: rotate(1.5deg); }
+  .tag--hot { background: var(--pink); border-color: var(--pink); color: var(--page); }
+  .doi { overflow-wrap: anywhere; }
+  .paper h3 a { text-decoration: none; }
+  .paper h3 a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+  .me { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .folio { position: absolute; bottom: 14px; font-size: 13px; opacity: .7; }
   .page--left .folio { left: 52px; } .page--right .folio { right: 52px; }
   .page-inner { padding-bottom: 52px; }
-  .book[data-view="chapter"] .page--right .page-inner { padding-top: 132px; }
+  .book[data-view="chapter"] .page--right .page-inner { padding-top: 64px; }
 
   /* Thumb-index tabs, tucked behind the left-hand pages; they slide out only inside a chapter */
   .tabs { position: absolute; top: 90px; left: -128px; display: flex; flex-direction: column; gap: 7px; z-index: -1;
@@ -154,8 +168,39 @@
   .sip.show { animation: sip .8s ease-out; }
   @keyframes sip { 0% { opacity: 0; transform: translateY(6px) rotate(-6deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(4deg); } }
   .plant { width: 150px; top: -92px; left: -102px; }
+  .plant { cursor: pointer; }
+  .plant:focus { outline: none; }
   .plant .leaves { transform-origin: 95px 100px; transition: transform .5s ease; }
   .plant:hover .leaves { transform: rotate(9deg); }
+  .plant .blossom-fill { fill: #ffdbe2; }
+  .plant .bud-fill { fill: #ff9fae; }
+  .plant .flower .crease { stroke-width: .8; opacity: .5; }
+  .plant .flower .stamen { stroke-width: .7; }
+  .plant .anther { fill: var(--pink); }
+  .plant .eye-dot { fill: var(--pink); }
+  .plant .ink { stroke-width: 2.5; }
+  .plant .flower .ink { stroke-width: 1.1; }
+  .plant .bud, .plant .opening, .plant .bloom { transform-box: fill-box; transform-origin: center; transform: scale(0);
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .plant[data-stage="1"] .bud { transform: scale(1); }
+  .plant[data-stage="2"] .opening { transform: scale(1) rotate(0deg); }
+  .plant .opening { transform: scale(0) rotate(-40deg); }
+  .plant[data-stage="3"] .bloom { transform: scale(1); }
+  .plant[data-stage="0"] :is(.bud, .opening, .bloom) { transition: none; }
+  .plant .petal { transform-box: fill-box; transform-origin: center; }
+  /* petals let go one by one and drift off on the breeze, swaying and tumbling, fading as they go */
+  .plant.scatter .petal { animation: drift 3.2s cubic-bezier(.3, .1, .5, 1) var(--d) forwards; }
+  .plant.scatter .eye { transition: opacity 1s 2.6s; opacity: 0; }
+  @keyframes drift {
+    0%   { transform: none; opacity: 1; }
+    10%  { transform: translate(calc(var(--wx) * .05), 2px) rotate(calc(var(--r) * .08)) scaleX(.85); }
+    25%  { transform: translate(calc(var(--wx) * .2), calc(var(--wy) * .2 - 6px)) rotate(calc(var(--r) * .25)) scaleX(.2); }
+    40%  { transform: translate(calc(var(--wx) * .38), calc(var(--wy) * .38 + 2px)) rotate(calc(var(--r) * .42)) scaleX(-.7); opacity: 1; }
+    55%  { transform: translate(calc(var(--wx) * .55), calc(var(--wy) * .5 - 5px)) rotate(calc(var(--r) * .58)) scaleX(-.15); }
+    70%  { transform: translate(calc(var(--wx) * .7), calc(var(--wy) * .72 + 3px)) rotate(calc(var(--r) * .74)) scaleX(.8) scale(.9); opacity: .7; }
+    85%  { transform: translate(calc(var(--wx) * .86), calc(var(--wy) * .86 - 3px)) rotate(calc(var(--r) * .9)) scaleX(.1) scale(.85); opacity: .3; }
+    100% { transform: translate(var(--wx), var(--wy)) rotate(var(--r)) scaleX(-.6) scale(.8); opacity: 0; }
+  }
   .pencil { width: 230px; bottom: -64px; left: -190px; transform: rotate(-24deg); transition: transform .4s ease; }
   .pencil:hover { transform: rotate(-16deg) translateX(10px); }
   .clip { width: 64px; top: -70px; left: 85%; transform: rotate(6deg); }
@@ -182,11 +227,12 @@
   .back-cover::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); border-radius: inherit; filter: url(#wobble); pointer-events: none; }
   .backside h2 { font-size: clamp(30px, min(3vw, 5vh), 42px); }
   .back-sub { margin: 4px 0 24px; font-style: italic; }
-  .pins { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 30px 22px; padding-top: 8px; }
-  .pin { position: relative; display: flex; flex-direction: column; margin: 0; padding: 10px 10px 8px; background: var(--page); transform: rotate(var(--r, -2deg)); }
+  .pins { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 22px; padding-top: 8px; }
+  .pin { position: relative; display: flex; flex-direction: column; min-height: 0; margin: 0; padding: 10px 10px 8px; background: var(--page); transform: rotate(var(--r, -2deg)); }
   .pin::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); filter: url(#wobble); pointer-events: none; }
   .pin::before { content: ""; position: absolute; top: -11px; left: 50%; width: 60px; height: 20px; margin-left: -30px; z-index: 2;
     background: rgba(255, 203, 194, .9); border: 1.5px solid rgba(43, 57, 194, .4); transform: rotate(calc(var(--r, -2deg) * -2)); }
+  .pin img { flex: 1; min-height: 0; width: 100%; height: 0; object-fit: cover; display: block; border: 1.5px solid var(--blue); }
   .pin div { flex: 1; min-height: 150px; display: grid; place-items: center; padding: 8px; border: 2px dashed var(--pink); color: var(--pink); font-size: 13px; text-align: center; }
   .pin figcaption { margin-top: 6px; font-size: 13px; text-align: center; }
   .backside a { text-decoration-color: var(--blue); }
@@ -209,8 +255,10 @@
     .book[data-view="chapter"] .page--right { border-radius: 0 0 16px 16px !important; }
     .tabs, .nubs, .plant, .pencil, .mug, .sticky { display: none; }
     .clip { width: 52px; top: -58px; left: 76%; }
-    .backside { left: 0; width: 100%; top: 0; bottom: auto; min-height: 80vh; }
-    .back-cover { height: auto; min-height: 80vh; }
+    .backside { left: 0; width: 100%; top: 0; bottom: auto; }
+    .back-cover { height: auto; }
+    .pins { flex: none; grid-template-rows: auto auto; align-items: start; }
+    .pin img { flex: none; height: auto; aspect-ratio: 4 / 5; }
     body[data-view="chapter"] .book-wrap { transform: none; }
     .book[data-view="chapter"] .page--right .page-inner { padding-top: 8px; }
     .page-inner { height: auto; padding: 32px 24px; }
@@ -265,17 +313,17 @@
       <div class="back-hatch"></div>
       <div class="back-cover">
         <div class="pins">
-          <figure class="pin" style="--r:-3deg"><div>crochet photo</div><figcaption>crochet</figcaption></figure>
-          <figure class="pin" style="--r:2.5deg"><div>art photo</div><figcaption>art</figcaption></figure>
-          <figure class="pin" style="--r:1.5deg"><div>art photo</div><figcaption>art</figcaption></figure>
-          <figure class="pin" style="--r:-2deg"><div>crochet photo</div><figcaption>crochet</figcaption></figure>
+          <figure class="pin" style="--r:-3deg"><img src="assets/art/crochet-bag.jpg" alt="Crochet bag in stripes of maroon, mustard, blue and cream, with long maroon straps" loading="lazy"><figcaption>crochet bag</figcaption></figure>
+          <figure class="pin" style="--r:2.5deg"><img src="assets/art/drop-spindle.jpg" alt="Spinning white wool into yarn on a wooden drop spindle" loading="lazy"><figcaption>drop spindle</figcaption></figure>
+          <figure class="pin" style="--r:1.5deg"><img src="assets/art/coasters.jpg" alt="Five crochet coasters in brown, green, mustard and rose" loading="lazy"><figcaption>coasters</figcaption></figure>
+          <figure class="pin" style="--r:-2deg"><img src="assets/art/sailboats-painting.jpg" alt="Painting of red, blue and white sailboats on blue water below a city skyline and a bright sky with clouds" loading="lazy"><figcaption>painting</figcaption></figure>
         </div>
         <a class="reopen" href="#">← back to reading</a>
       </div>
     </section>
 
     <!-- plant, top-down -->
-    <svg class="obj plant" viewBox="0 0 190 190" aria-hidden="true">
+    <svg class="obj plant" viewBox="0 0 190 190" role="button" tabindex="0" aria-label="Plant. Click to grow a flower.">
       <circle class="fill-soft" cx="95" cy="100" r="54" />
       <circle class="ink" cx="95" cy="100" r="54" />
       <circle class="ink" cx="95" cy="100" r="44" />
@@ -286,6 +334,12 @@
         <g transform="rotate(216 95 100)"><path class="fill" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z"/><path class="ink" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z M95 92 L95 34"/></g>
         <g transform="rotate(288 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z M95 92 L95 28"/></g>
       </g>
+      <!-- flower, seen from above: grows a stage with each hover, then the petals scatter -->
+      <g transform="translate(95 100) scale(2.1)"><g class="flower">
+        <g class="bud"><circle class="bud-fill" r="4.6" /><circle class="ink" r="4.6" /><path class="ink" d="M0 -4.6 Q 1.4 0, 0 4.6 M-4 -2.3 Q 0 -.6, 4 -2.3" /></g>
+        <g class="opening"><g transform="rotate(24) scale(0.62)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /></g><g transform="rotate(96) scale(0.62)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /></g><g transform="rotate(168) scale(0.62)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /></g><g transform="rotate(240) scale(0.62)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /></g><g transform="rotate(312) scale(0.62)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /></g><circle class="bud-fill" r="2.8" /><circle class="ink" r="2.8" /><path class="ink" d="M1 -0.8 a1.3 1.3 0 1 0 -0.3 1.7" /></g>
+        <g class="bloom"><g class="petal" style="--wx:78px;--wy:10px;--r:250deg;--d:0.0s"><g transform="rotate(0)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink crease" d="M0 -3 L0 -8.5" /></g></g><g class="petal" style="--wx:92px;--wy:26px;--r:-220deg;--d:0.45s"><g transform="rotate(72)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink crease" d="M0 -3 L0 -8.5" /></g></g><g class="petal" style="--wx:66px;--wy:34px;--r:300deg;--d:0.9s"><g transform="rotate(144)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink crease" d="M0 -3 L0 -8.5" /></g></g><g class="petal" style="--wx:58px;--wy:14px;--r:-260deg;--d:1.3s"><g transform="rotate(216)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink crease" d="M0 -3 L0 -8.5" /></g></g><g class="petal" style="--wx:86px;--wy:-6px;--r:210deg;--d:1.7s"><g transform="rotate(288)"><path class="blossom-fill" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink" d="M0 -1.6 C -5.2 -3.6, -7.4 -9.6, -4.3 -13.2 Q -2 -13.4, 0 -11.2 Q 2 -13.4, 4.3 -13.2 C 7.4 -9.6, 5.2 -3.6, 0 -1.6 Z" /><path class="ink crease" d="M0 -3 L0 -8.5" /></g></g><g class="eye"><line class="ink stamen" x1="0.49" y1="-1.52" x2="1.42" y2="-4.37" /><circle class="anther" cx="1.58" cy="-4.85" r=".9" /><line class="ink stamen" x1="1.36" y1="-0.85" x2="3.90" y2="-2.44" /><circle class="anther" cx="4.33" cy="-2.70" r=".9" /><line class="ink stamen" x1="1.58" y1="0.22" x2="4.56" y2="0.64" /><circle class="anther" cx="5.05" cy="0.71" r=".9" /><line class="ink stamen" x1="1.07" y1="1.19" x2="3.08" y2="3.42" /><circle class="anther" cx="3.41" cy="3.79" r=".9" /><line class="ink stamen" x1="0.06" y1="1.60" x2="0.16" y2="4.60" /><circle class="anther" cx="0.18" cy="5.10" r=".9" /><line class="ink stamen" x1="-0.99" y1="1.26" x2="-2.83" y2="3.62" /><circle class="anther" cx="-3.14" cy="4.02" r=".9" /><line class="ink stamen" x1="-1.57" y1="0.33" x2="-4.50" y2="0.96" /><circle class="anther" cx="-4.99" cy="1.06" r=".9" /><line class="ink stamen" x1="-1.41" y1="-0.75" x2="-4.06" y2="-2.16" /><circle class="anther" cx="-4.50" cy="-2.39" r=".9" /><line class="ink stamen" x1="-0.60" y1="-1.48" x2="-1.72" y2="-4.27" /><circle class="anther" cx="-1.91" cy="-4.73" r=".9" /><circle class="eye-dot" r="1.7" /></g></g>
+      </g></g>
     </svg>
 
     <!-- mug, top-down; click to sip -->
@@ -311,12 +365,12 @@
       <path class="ink" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
     </svg>
 
-    <a class="sticky" href="#connect">say hi →</a>
+    <a class="sticky" href="mailto:haley.lehew@gmail.com" aria-label="Say hi: email Haley">say hi →</a>
   </div>
 </main>
 
 
-<script src="book.js?v=10"></script>
+<script src="book.js?v=16"></script>
 <script>
   // Mug: hover shows what a click will do; four sips empties it, one more click refills.
   (function () {
@@ -336,6 +390,28 @@
     }
     mug.addEventListener("click", drink);
     mug.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drink(); } });
+  })();
+
+  // Plant: each click grows the flower a stage; the fourth scatters the petals.
+  (function () {
+    const plant = document.querySelector(".plant");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stage = 0, busy = false;
+    plant.dataset.stage = 0;
+    function grow() {
+      if (busy) return;
+      stage++;
+      if (stage <= 3) { plant.dataset.stage = stage; return; }
+      busy = true;
+      plant.classList.add("scatter");
+      setTimeout(() => {
+        plant.dataset.stage = stage = 0;
+        plant.classList.remove("scatter");
+        busy = false;
+      }, reduce ? 0 : 5100);
+    }
+    plant.addEventListener("click", grow);
+    plant.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); grow(); } });
   })();
 
   // Paperclip: closes the book to show the back cover.

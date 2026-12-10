@@ -18,7 +18,29 @@
   const SOON = { left: `<p class="big">coming soon!</p>`, right: `` };
   const SECTIONS = [
     { id: "projects", title: "Projects", pg: 3, ...SOON },
-    { id: "research", title: "Research", pg: 11, ...SOON },
+    {
+      id: "research", title: "Research", pg: 11,
+      left: `
+        <article class="paper">
+          <p class="tags"><span class="tag">CS education</span><span class="tag tag--hot">first author!</span></p>
+          <h3>Tinkering Together: Reflections on a High School AI-Assisted Coding Workshop</h3>
+          <p class="cite"><span class="me">Lehew, H.</span>, Habib, A., Berger, M., Ohiomoba, O., Evans, M.L., and Brennan, K. (2027).
+          ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027). Accepted poster; extended abstract in conference proceedings.</p>
+        </article>`,
+      right: `
+        <article class="paper">
+          <p class="tags"><span class="tag">molecular bio</span></p>
+          <h3><a href="https://doi.org/10.1002/1873-3468.70311">Protein disulfide isomerase dissolves and detoxifies oligomeric assemblies of amyloid beta peptide</a></h3>
+          <p class="cite">Mele, A., Serrano, A., Zabala-Rodriguez, M.C., Evangelista, B.A., <span class="me">Lehew, H.</span>, Kovacevic, J.,
+          Taylor, M., Tatulian, S.A. and Teter, K. (2026). <em>FEBS Lett.</em></p>
+        </article>
+        <article class="paper">
+          <p class="tags"><span class="tag">clinical</span></p>
+          <h3><a href="https://doi.org/10.1097/rti.0000000000000623">Normative Values of Pediatric Thoracic Aortic Diameters Indexed to Body Surface Area Using Computed Tomography</a></h3>
+          <p class="cite">Kocher MR, Waltz J, Collins H, Schoepf UJ, Tran T, Guruvadoo K, <span class="me">Lehew H</span>, Kabakus IM,
+          Akkaya S, McBee MP, Gregg D, Zahergivar A, Burt JR. (2021). <em>J Thorac Imaging.</em></p>
+        </article>`
+    },
     { id: "writings", title: "Writings", pg: 24, ...SOON },
     { id: "tools", title: "Tools", pg: 37, ...SOON },
     {
@@ -47,7 +69,7 @@
       ${SECTIONS.map((s, i) => `
         <li><a href="#${s.id}" data-id="${s.id}">
           <span class="num">${i + 1}</span><span class="t">${s.title}</span>
-          <span class="dots" aria-hidden="true"></span><span class="pg">${s.pg}</span>
+          <span class="dots" aria-hidden="true"></span>
         </a></li>`).join("")}
     </ol>`;
 
@@ -69,9 +91,8 @@
     const s = SECTIONS[i];
     if (s) {
       left.innerHTML = `<a class="back" href="#">← Contents</a>
-        <p class="kicker">Chapter ${i + 1}</p><h2>${s.title}</h2>${s.left}
-        <span class="folio">${s.pg}</span>`;
-      right.innerHTML = `${s.right}<span class="folio">${s.pg + 1}</span>`;
+        <p class="kicker">Chapter ${i + 1}</p><h2>${s.title}</h2>${s.left}`;
+      right.innerHTML = s.right;
     } else {
       left.innerHTML = INTRO;
       right.innerHTML = TOC;
