@@ -62,7 +62,15 @@
     { id: "teaching", title: "Teaching", pg: 37, ...SOON },
     {
       id: "connect", title: "Connect", pg: 42,
-      left: `<p class="big">Let's build something together.</p>`,
+      left: `
+        <p class="big">Connect with me irl or online! I'd love to chat about:</p>
+        <ul class="questions">
+          <li>research interests</li>
+          <li>teaching opportunities</li>
+          <li>new project/org collabs</li>
+          <li>volunteering/advising</li>
+          <li>the questions you're thinking about!</li>
+        </ul>`,
       right: `
         <ul class="links">
           <li>
@@ -75,7 +83,7 @@
           </li>
           <li>
             <svg class="icon icon--orcid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><circle class="cut" cx="7.6" cy="6.9" r="1.15" /><rect class="cut" x="6.8" y="9.2" width="1.6" height="8.2" /><path class="cut-line" d="M11.4 10 h2.3 c2.3 0 3.6 1.4 3.6 3.3 s-1.3 3.3 -3.6 3.3 h-2.3 z" /></svg>
-            <a href="https://orcid.org/0009-0007-1709-8584" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://orcid.org/0009-0007-1709-8584" target="_blank" rel="noopener">ORCiD</a>
           </li>
         </ul>`
     }
