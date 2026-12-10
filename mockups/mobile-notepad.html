@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile mockup: legal pad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #efe5cf; --blue: #2b39c2; --pink: #ff6a5c; --pink-soft: #ffcbc2; --w: 2.5px;
+    --legal: #fdf3c4;          /* legal-pad yellow, pale so blue ink still reads */
+    --rule: rgba(43,57,194,.22);
+    --lh: 28px;                /* one ruled line */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9cfba; color: var(--blue); font: 15px/var(--lh) "Courier Prime", monospace; letter-spacing: -.04em; word-spacing: -.12em; }
+  h1, h2, h3, .serif, .flag, .sticky, .note h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; letter-spacing: normal; word-spacing: normal; margin: 0; }
+  a { color: inherit; }
+
+  .note { max-width: 1240px; margin: 36px auto 10px; padding: 0 24px; }
+  .note h2 { font-size: 28px; }
+  .note p { max-width: 780px; margin: 6px 0 0; line-height: 1.55; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 24px; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .shot > p { margin: 0; font-style: italic; }
+  .callouts { width: 390px; margin: 0; padding: 10px 14px 10px 30px; font: italic 13.5px/1.35 "Courier Prime", monospace; letter-spacing: -.02em; color: #8a1d14; background: #fff6c8; border: 1.5px solid #b8241a; border-radius: 4px; }
+  .callouts li { margin: 3px 0; }
+
+  /* ---------- phone frame ---------- */
+  .phone { position: relative; width: 390px; height: 800px; border: 10px solid #23264a; border-radius: 46px; overflow: hidden; background: var(--desk); box-shadow: 0 18px 40px rgba(35,38,74,.25); }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 28px; background: #23264a; border-radius: 0 0 16px 16px; z-index: 20; }
+  .screen { position: absolute; inset: 0; }
+  .scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ---------- drawn objects ---------- */
+  .obj { position: absolute; overflow: visible; z-index: 4; }
+  .ink { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#wobble); }
+  .fill { fill: var(--pink); transform: translate(4px, 3px); }
+  .fill-soft { fill: var(--pink-soft); transform: translate(4px, 3px); }
+  .top { position: relative; height: 92px; }
+
+  /* ---------- the legal pad ---------- */
+  .pad { position: relative; margin: 0 44px 0 16px; perspective: 1400px; }
+  .pad .hatch { position: absolute; inset: 18px -14px -22px 8px; background: repeating-linear-gradient(-45deg, var(--blue) 0 1.5px, transparent 1.5px 7px); opacity: .5; }
+  /* sheets underneath, peeking out at the bottom */
+  .pad .under { position: absolute; left: 3px; right: -3px; bottom: -6px; top: 40px; background: var(--legal); border: 2px solid var(--blue); border-radius: 0 0 4px 4px; }
+  .pad .under.u2 { left: 6px; right: -6px; bottom: -11px; }
+  /* gummed binding across the top */
+  .binding { position: relative; z-index: 3; height: 44px; margin: 0 -6px; }
+  .binding::before { content: ""; position: absolute; inset: 0; background: var(--pink); transform: translate(4px, 3px); border-radius: 6px 6px 2px 2px; }
+  .binding::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); border-radius: 6px 6px 2px 2px; filter: url(#wobble); }
+  .binding .ribs { position: absolute; left: 12px; right: 12px; top: 13px; height: 14px; z-index: 1; background: repeating-linear-gradient(90deg, rgba(43,57,194,.55) 0 2px, transparent 2px 9px); }
+  /* torn stubs of pages already ripped off */
+  .stubs { position: relative; z-index: 2; display: block; width: 100%; height: 10px; margin-top: -2px; }
+
+  .sheet { position: relative; z-index: 1; min-height: 600px; padding: 20px 18px 48px 50px; background-color: var(--legal);
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 36px var(--lh); background-repeat: repeat-y; background-position: 0 19px;
+    border: 2px solid var(--blue); border-top: 0; transform-origin: top center; }
+  /* the red double margin line, in coral */
+  .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 36px; width: 5px; border-left: 1.5px solid var(--pink); border-right: 1.5px solid var(--pink); opacity: .8; }
+
+  /* chapter pages: the pages already read are folded back over the top, covering the binding */
+  .fold { position: absolute; left: -12px; right: -12px; top: -5px; height: 56px; z-index: 5; display: none; border-radius: 28px; }
+  .fold::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--legal); }
+  .fold::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--w) solid var(--blue); filter: url(#wobble); }
+  .pad[data-view="chapter"] .fold { display: block; }
+  .pad[data-view="chapter"] .binding { visibility: hidden; } /* fully under the folded pages */
+  .unfold { animation: unfold .5s cubic-bezier(.3,.1,.4,1); }
+  @keyframes unfold { 0% { transform: rotateX(-100deg); } 100% { transform: rotateX(0); } }
+
+  /* the page that flips up over the binding when you change chapters */
+  .flipper { position: absolute; left: 0; right: 0; top: 52px; z-index: 6; pointer-events: none; transform-origin: top center; backface-visibility: hidden;
+    animation: flip-up .55s cubic-bezier(.5,.05,.6,1) forwards; }
+  @keyframes flip-up { 0% { transform: rotateX(0); } 100% { transform: rotateX(-105deg); opacity: .2; } }
+
+  /* ---------- page content ---------- */
+  h1 { font-size: 34px; line-height: 56px; }
+  .bio { margin: 0; }
+  .bio a, .sheet p a { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .doodle { color: #d9473a; font-style: italic; margin: var(--lh) 0 0; }
+  .contents { margin-top: var(--lh); }
+  .contents h2 { font-size: 24px; line-height: var(--lh); display: inline-block; }
+  .contents h2 svg { display: block; width: 100%; height: 8px; margin-top: -2px; }
+  .toc { list-style: none; padding: 0; margin: 0; }
+  .toc a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; font-family: "Young Serif", serif; font-size: 21px; line-height: 42px; letter-spacing: normal; word-spacing: normal; }
+  .toc .n { color: var(--pink); font-size: 16px; width: 1em; }
+  .toc .check { margin-left: auto; color: var(--pink); font-size: 14px; }
+
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #d9473a; margin: 0; }
+  h2.ch { font-size: 34px; line-height: 56px; }
+  .paper { padding: 8px 0 20px; }
+  .tags { margin: 0 0 4px; display: flex; gap: 6px; line-height: 20px; }
+  .tag { font-size: 11px; font-weight: 700; border: 2px solid var(--blue); border-radius: 99px; padding: 0 8px; letter-spacing: .02em; background: var(--legal); }
+  .tag--hot { background: var(--pink); color: var(--legal); border-color: var(--pink); }
+  .paper h3 { font-size: 19px; line-height: 1.2; }
+  .paper h3 a { text-decoration: none; }
+  .cite { font-size: 12px; line-height: 1.45; margin: 6px 0 0; }
+  .me { font-weight: 700; text-decoration: underline; }
+  .big { font-family: "Young Serif", serif; font-size: 23px; line-height: var(--lh); letter-spacing: normal; word-spacing: normal; margin: 0; }
+  .soon { font-family: "Young Serif", serif; font-size: 24px; letter-spacing: normal; word-spacing: normal; margin: var(--lh) 0 0; }
+  .soon + p { margin: 0; font-style: italic; color: #d9473a; }
+  .links { list-style: none; padding: 0; margin: var(--lh) 0 0; font-size: 18px; }
+  .links li { display: flex; align-items: center; gap: 12px; height: 42px; }
+  .icon { width: 24px; height: 24px; flex: none; }
+  .icon--mail { fill: var(--pink-soft); stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
+  .icon--solid { fill: var(--blue); } .icon--solid .cut { fill: var(--legal); } .icon--solid .cut-line { fill: none; stroke: var(--legal); stroke-width: 1.6; }
+
+  /* art: the cardboard back of the pad */
+  .sheet.kraft { background: #d9b98c; background-image: none; }
+  .sheet.kraft::before { display: none; }
+  .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 10px; }
+  .pin { margin: 0; background: #fffdf5; padding: 6px 6px 2px; border: 2px solid var(--blue); transform: rotate(var(--r)); position: relative; }
+  .pin::before { content: ""; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px; transform: translateX(-50%) rotate(-4deg); background: rgba(255,203,194,.85); }
+  .pin img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .pin figcaption { font-size: 12px; line-height: 20px; text-align: center; }
+
+  /* ---------- page flags (navigation) ---------- */
+  .flags { position: absolute; right: 0; top: 150px; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
+  .flag { position: relative; display: block; width: 44px; padding: 12px 0 12px 8px; writing-mode: vertical-rl; font-size: 14px; line-height: 1; text-decoration: none;
+    border: var(--w) solid var(--blue); border-right: 0; border-radius: 8px 0 0 8px; background: var(--legal); transition: transform .2s; cursor: pointer; }
+  .flag:nth-child(even) { background: var(--pink-soft); }
+  .flag.on { background: var(--pink); color: var(--legal); transform: translateX(-8px); }
+  .flag.home { padding: 10px 0 10px 8px; }
+  .flag.home svg { width: 20px; height: 20px; }
+
+  /* ---------- footer desk ---------- */
+  .footer { position: relative; height: 240px; }
+  .sticky { position: absolute; z-index: 4; width: 116px; height: 100px; padding: 14px 12px; font-size: 19px; line-height: 1.2; text-decoration: none; transform: rotate(-5deg); }
+  .sticky::before { content: ""; position: absolute; inset: 0; background: var(--pink-soft); transform: translate(4px,3px); z-index: -1; }
+  .sticky::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); filter: url(#wobble); }
+  .clip { cursor: pointer; }
+
+  /* ---------- variants being compared ---------- */
+  /* B + C share a narrower lined margin (30px instead of 50px) */
+  .v-slim .sheet, .v-bottom .sheet { padding-left: 34px; background-size: 20px var(--lh); }
+  .v-slim .sheet::before, .v-bottom .sheet::before { left: 20px; }
+  .v-slim .clip, .v-bottom .clip { left: -18px !important; }
+
+  /* B: slim flags stuck onto the page's right edge */
+  .v-slim .pad { margin: 0 16px 0 12px; }
+  .v-slim .sheet { padding-right: 28px; }
+  .v-slim .flags { right: 0; gap: 5px; }
+  .v-slim .flag { width: 30px; padding: 10px 0 10px 5px; font-size: 13px; }
+  .v-slim .flag.home { padding: 8px 0 8px 5px; }
+  .v-slim .flag.home svg { width: 17px; height: 17px; }
+  .v-slim .flag.on { transform: translateX(-6px); }
+
+  /* C: tabs along the bottom edge of the screen */
+  .v-bottom .pad { margin: 0 18px 0 12px; }
+  .v-bottom .footer { height: 176px; margin-top: -34px; }
+  .v-bottom .flags { top: auto; bottom: 0; left: 0; right: 0; height: 62px; flex-direction: row; align-items: flex-end; gap: 5px; padding: 0 24px;
+    overflow-x: auto; scrollbar-width: none; background: linear-gradient(transparent 0 14px, var(--desk) 14px); border-bottom: 0; }
+  .v-bottom .flags::-webkit-scrollbar { display: none; }
+  .v-bottom .flags::after { content: ""; flex: none; width: 6px; }
+  .v-bottom .flag { flex: none; writing-mode: horizontal-tb; width: auto; padding: 9px 12px 16px; font-size: 15px; border-right: var(--w) solid var(--blue); border-radius: 8px 8px 0 0; }
+  .v-bottom .flag.home { padding: 8px 10px 14px; }
+  .v-bottom .flag.on { transform: translateY(-6px); }
+
+  /* home: a coral note + curly arrow pointing down at the tabs; fades once you scroll */
+  .pointer { margin: 146px 0 0 70px; width: 200px; pointer-events: none; }
+  .phone[data-view="home"] .sheet { min-height: 0; padding-bottom: 10px; } /* ends right where the arrow points at the tabs */
+  .pointer p { margin: 0; font: italic 700 19px/1.1 "Courier Prime", monospace; letter-spacing: -.03em; color: #e2473a; transform: rotate(-4deg); }
+  .pointer svg { display: block; width: 92px; margin: 2px 0 0 60px; overflow: visible; }
+  .pointer .curl { fill: none; stroke: #e2473a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: url(#wobble); }
+
+  /* On an actual phone, drop the frame and show one live copy full screen */
+  @media (max-width: 520px) {
+    body { background: var(--desk); }
+    .note, .shot > p, .callouts, .shot:not(:first-child) { display: none; }
+    .row { padding: 0; }
+    .phone { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .notch { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flipper { animation: none; display: none; } .unfold { animation: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="2" />
+    <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <symbol id="plant" viewBox="0 0 190 190">
+    <circle class="fill-soft" cx="95" cy="100" r="54" /><circle class="ink" cx="95" cy="100" r="54" /><circle class="ink" cx="95" cy="100" r="44" />
+    <g transform="rotate(0 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z M95 92 L95 24"/></g>
+    <g transform="rotate(72 95 100)"><path class="fill" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z"/><path class="ink" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z M95 92 L95 30"/></g>
+    <g transform="rotate(144 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z M95 92 L95 26"/></g>
+    <g transform="rotate(216 95 100)"><path class="fill" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z"/><path class="ink" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z M95 92 L95 34"/></g>
+    <g transform="rotate(288 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z M95 92 L95 28"/></g>
+  </symbol>
+  <symbol id="mug" viewBox="0 0 170 150">
+    <g class="ink"><path d="M62 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M80 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M98 44 q-9 -10 0 -20 q9 -10 0 -20" /></g>
+    <path class="ink" d="M120 78 h20 a18 18 0 0 1 0 36 h-20" />
+    <circle class="fill" cx="80" cy="96" r="36" /><circle class="ink" cx="80" cy="96" r="46" /><circle class="ink" cx="80" cy="96" r="36" />
+  </symbol>
+  <symbol id="clip" viewBox="0 0 46 110">
+    <path d="M14 30 V88 a10 10 0 0 0 20 0 V18 a13 13 0 0 0 -26 0 V92 a15 15 0 0 0 30 0 V40" style="fill:none;stroke:var(--pink);stroke-width:2.5;stroke-linecap:round;transform:translate(2px,1.5px)" />
+    <path class="ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18 a13 13 0 0 0 -26 0 V92 a15 15 0 0 0 30 0 V40" />
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 300 44">
+    <rect class="fill" x="34" y="8" width="226" height="28" />
+    <path class="ink" d="M34 8 H260 V36 H34 Z M34 17 H260 M34 27 H260" /><path class="ink" d="M34 8 L2 22 L34 36" />
+    <path class="ink" d="M2 22 L12 18 L12 26 Z" style="fill: var(--blue)" />
+    <path class="ink" d="M260 6 H278 V38 H260 M266 6 V38 M272 6 V38" />
+    <path class="fill-soft" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" /><path class="ink" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
+  </symbol>
+</svg>
+
+<div class="note">
+  <h2>Mobile: legal pad with tabs along the bottom</h2>
+  <p>Each chapter is one sheet of a legal pad. The chapter tabs run along the bottom edge of the screen. Tapping one folds the current sheet back over the top. All three phones work: tap the tabs and the paperclip.</p>
+</div>
+
+<div class="row">
+  <div class="shot"><div class="phone v-bottom" data-start="home"></div><p>Home</p>
+    <ul class="callouts">
+      <li>no contents list: a coral note + curly arrow points at the tabs instead</li>
+      <li>the note is written on the sheet, so it scrolls with it</li>
+      <li>binding shows on the home sheet; nothing has been folded over yet</li>
+    </ul></div>
+  <div class="shot"><div class="phone v-bottom" data-start="research"></div><p>A chapter</p>
+    <ul class="callouts">
+      <li>the open tab pops up in coral and slides to the middle of the bar</li>
+      <li>folded-over pages cover the binding</li>
+    </ul></div>
+  <div class="shot"><div class="phone v-bottom" data-start="connect" data-scroll="bottom"></div><p>Bottom of a sheet</p>
+    <ul class="callouts">
+      <li>sticky + pencil sit below the pad as the footer</li>
+      <li>the paperclip on the left edge flips the pad over to the art</li>
+    </ul></div>
+</div>
+
+<template id="phone-tpl">
+  <div class="notch"></div>
+  <div class="screen">
+    <div class="scroll">
+      <div class="top">
+        <svg class="obj" style="width:150px; left:-38px; top:-26px"><use href="#plant"/></svg>
+        <svg class="obj" style="width:130px; right:-50px; top:-12px"><use href="#mug"/></svg>
+      </div>
+      <div class="pad">
+        <div class="hatch"></div><div class="under u2"></div><div class="under"></div>
+        <svg class="obj clip" style="width:30px; left:-6px; top:150px; z-index:6; transform:rotate(-96deg)" role="button" aria-label="Got art? Flip the pad over."><use href="#clip"/></svg>
+        <div class="binding"></div>
+        <div class="fold" aria-hidden="true"></div>
+        <svg class="stubs" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L8 6 L15 1 L24 8 L31 2 L40 7 L47 1 L57 9 L64 2 L73 6 L81 1 L90 8 L97 2 L106 6 L114 1 L123 9 L130 2 L139 7 L147 1 L156 8 L163 2 L172 6 L180 1 L189 9 L196 2 L205 7 L213 1 L222 8 L229 2 L238 6 L246 1 L255 9 L262 2 L271 7 L279 1 L288 8 L295 2 L300 5 L300 0 Z" fill="#fdf3c4" stroke="#2b39c2" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div class="sheet"></div>
+      </div>
+      <div class="footer">
+        <svg class="obj" style="width:200px; right:30px; top:14px; transform:scaleX(-1) rotate(-14deg)"><use href="#pencil"/></svg>
+        <a class="sticky" href="mailto:haley.lehew@gmail.com" style="left:22px; top:0">say hi →</a>
+      </div>
+    </div>
+    <nav class="flags" aria-label="Chapters"></nav>
+  </div>
+</template>
+
+<script>
+  const SECTIONS = [
+    { id: "projects", title: "Projects" },
+    { id: "research", title: "Research", body: `
+      <article class="paper">
+        <p class="tags"><span class="tag">CS education</span><span class="tag tag--hot">first author!</span></p>
+        <h3>Tinkering Together: Reflections on a High School AI-Assisted Coding Workshop</h3>
+        <p class="cite"><span class="me">Lehew, H.</span>, Habib, A., Berger, M., Ohiomoba, O., Evans, M.L., and Brennan, K. (2027). ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027). Accepted poster; extended abstract in conference proceedings.</p>
+      </article>
+      <article class="paper">
+        <p class="tags"><span class="tag">molecular bio</span></p>
+        <h3><a href="https://doi.org/10.1002/1873-3468.70311" target="_blank" rel="noopener">Protein disulfide isomerase dissolves and detoxifies oligomeric assemblies of amyloid beta peptide</a></h3>
+        <p class="cite">Mele, A., Serrano, A., Zabala-Rodriguez, M.C., Evangelista, B.A., <span class="me">Lehew, H.</span>, Kovacevic, J., Taylor, M., Tatulian, S.A. and Teter, K. (2026). <em>FEBS Lett.</em></p>
+      </article>
+      <article class="paper">
+        <p class="tags"><span class="tag">clinical</span></p>
+        <h3><a href="https://doi.org/10.1097/rti.0000000000000623" target="_blank" rel="noopener">Normative Values of Pediatric Thoracic Aortic Diameters Indexed to Body Surface Area Using Computed Tomography</a></h3>
+        <p class="cite">Kocher MR, Waltz J, Collins H, Schoepf UJ, Tran T, Guruvadoo K, <span class="me">Lehew H</span>, Kabakus IM, Akkaya S, McBee MP, Gregg D, Zahergivar A, Burt JR. (2021). <em>J Thorac Imaging.</em></p>
+      </article>` },
+    { id: "writings", title: "Writings" },
+    { id: "teaching", title: "Teaching" },
+    { id: "connect", title: "Connect", body: `
+      <p class="big">Let's build something together.</p>
+      <ul class="links">
+        <li><svg class="icon icon--mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3.5 6.5 L12 13 L20.5 6.5" /></svg><a href="mailto:haley.lehew@gmail.com">Email</a></li>
+        <li><svg class="icon icon--solid" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" /><circle class="cut" cx="7" cy="7" r="1.8" /><rect class="cut" x="5.4" y="10" width="3.2" height="8.6" /><path class="cut" d="M11 10h3v1.4c.6-1 1.8-1.7 3.2-1.7 2.4 0 3.3 1.5 3.3 4v4.9h-3.2v-4.4c0-1.1-.3-1.9-1.4-1.9s-1.7.8-1.7 1.9v4.4H11z" /></svg><a href="https://www.linkedin.com/in/haleylehew/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><svg class="icon icon--solid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><circle class="cut" cx="7.6" cy="6.9" r="1.15" /><rect class="cut" x="6.8" y="9.2" width="1.6" height="8.2" /><path class="cut-line" d="M11.4 10 h2.3 c2.3 0 3.6 1.4 3.6 3.3 s-1.3 3.3 -3.6 3.3 h-2.3 z" /></svg><a href="https://orcid.org/0009-0007-1709-8584" target="_blank" rel="noopener">ORCID</a></li>
+      </ul>` },
+  ];
+
+  const HOME = `
+    <h1>Hi, I'm Haley!</h1>
+    <p class="bio">I'm an educator and researcher. Currently, I research K-12 computer science education at Harvard's <a href="https://creativecomputing.gse.harvard.edu/" target="_blank" rel="noopener">Creative Computing Lab</a>. I'm also a teaching fellow for a course about constructionism called <a href="https://kbrennan.scholars.harvard.edu/courses#t550" target="_blank" rel="noopener">Designing for Learning by Creating</a>.</p>
+    <div class="pointer" aria-hidden="true">
+      <p>read more here!</p>
+      <svg viewBox="0 0 130 150"><path class="curl" d="M14 10 C 70 0, 104 24, 86 50 C 72 70, 44 60, 56 44 C 70 26, 108 56, 98 100 C 94 118, 88 130, 80 140" /><path class="curl" d="M66 128 L80 142 L92 124" /></svg>
+    </div>
+`;
+
+  const ART = `
+    <p class="kicker" style="color:var(--blue)">the back of the pad</p>
+    <h2 class="ch">got art? :)</h2>
+    <div class="pins">
+      <figure class="pin" style="--r:-3deg"><img src="../assets/art/crochet-bag.jpg" alt="Crochet bag in stripes of maroon, mustard, blue and cream"><figcaption>crochet bag</figcaption></figure>
+      <figure class="pin" style="--r:2.5deg"><img src="../assets/art/drop-spindle.jpg" alt="Spinning white wool on a drop spindle"><figcaption>drop spindle</figcaption></figure>
+      <figure class="pin" style="--r:1.5deg"><img src="../assets/art/coasters.jpg" alt="Five crochet coasters"><figcaption>coasters</figcaption></figure>
+      <figure class="pin" style="--r:-2deg"><img src="../assets/art/sailboats-painting.jpg" alt="Painting of sailboats below a city skyline"><figcaption>painting</figcaption></figure>
+    </div>
+    <p style="margin-top:24px"><a href="#" data-go="home" class="serif" style="font-size:18px">← back to the notes</a></p>`;
+
+  function pageFor(id) {
+    if (id === "home") return HOME;
+    if (id === "art") return ART;
+    const i = SECTIONS.findIndex(s => s.id === id), s = SECTIONS[i];
+    return `<p class="kicker">Chapter ${i + 1}</p><h2 class="ch">${s.title}</h2>` +
+      (s.body || `<p class="soon">coming soon!</p><p>still drafting this page ✎</p>`);
+  }
+
+  const HOME_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z M10 20 V14 H14 V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+  document.querySelectorAll(".phone").forEach(phone => {
+    phone.appendChild(document.getElementById("phone-tpl").content.cloneNode(true));
+    const fold = phone.querySelector(".fold"), sheet = phone.querySelector(".sheet"), flags = phone.querySelector(".flags"),
+          scroll = phone.querySelector(".scroll"), pad = phone.querySelector(".pad");
+    flags.innerHTML = `<a class="flag home" href="#" data-go="home" aria-label="Contents">${HOME_ICON}</a>` +
+      SECTIONS.map(s => `<a class="flag" href="#" data-go="${s.id}">${s.title}</a>`).join("");
+
+    function show(id, animate) {
+      if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // copy the current sheet and flip that copy up over the binding
+        const f = sheet.cloneNode(true); f.classList.add("flipper");
+        f.style.minHeight = sheet.offsetHeight + "px";
+        pad.appendChild(f); setTimeout(() => f.remove(), 600);
+      }
+      const wasChapter = pad.dataset.view === "chapter";
+      const isChapter = SECTIONS.some(s => s.id === id);
+      const delay = animate && isChapter && !wasChapter ? 520 : 0;
+      setTimeout(() => { pad.dataset.view = isChapter ? "chapter" : id; }, delay);
+      sheet.innerHTML = pageFor(id);
+      sheet.classList.remove("unfold");
+      if (animate && wasChapter && !isChapter) { void sheet.offsetWidth; sheet.classList.add("unfold"); }
+      sheet.classList.toggle("kraft", id === "art");
+      flags.querySelectorAll(".flag").forEach(a => a.classList.toggle("on", a.dataset.go === id));
+      const on = flags.querySelector(".flag.on");   // keep the open tab in view on the bottom bar
+      if (on && phone.classList.contains("v-bottom")) flags.scrollLeft = on.offsetLeft - (flags.clientWidth - on.offsetWidth) / 2;
+      scroll.scrollTop = 0;
+      phone.dataset.view = id;
+    }
+
+    phone.addEventListener("click", e => {
+      const a = e.target.closest("[data-go]");
+      if (a) { e.preventDefault(); show(a.dataset.go, true); return; }
+      if (e.target.closest(".clip")) show("art", true);
+    });
+
+    show(phone.dataset.start || "home", false);
+    if (phone.dataset.scroll === "bottom") requestAnimationFrame(() => scroll.scrollTop = scroll.scrollHeight);
+  });
+</script>
+</body>
+</html>

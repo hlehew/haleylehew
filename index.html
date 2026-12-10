@@ -21,6 +21,7 @@
   body {
     background: var(--desk); color: var(--blue);
     font: 16px/1.55 "Courier Prime", ui-monospace, monospace;
+    letter-spacing: -.04em; word-spacing: -.12em;
     overflow-x: hidden;
   }
   /* Paper grain */
@@ -31,10 +32,11 @@
   }
   .defs { position: absolute; width: 0; height: 0; }
 
-  .desk { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 110px 3vw 100px; overflow: hidden; }
+  .desk { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 135px 3vw 95px; overflow: hidden; }
   .book-wrap { position: relative; z-index: 2; transition: transform .6s cubic-bezier(.45,.05,.3,1); }
-  /* Chapters: zoom out a little to make room for the tabs */
-  body[data-view="chapter"] .book-wrap { transform: scale(.88); }
+  /* Chapters: keep the book full size; only nudge it right when the window is too narrow for the tabs.
+     (140px = room the tabs need; the left margin is half of what the book leaves free.) */
+  body[data-view="chapter"] .book-wrap { transform: translateX(max(0px, calc(152px - (100vw - min(1000px, 78vw)) / 2))); }
 
   /* Hardcover, page stack, hatched shadow */
   .hatch, .cover, .cover-line { position: absolute; inset: -16px -20px -24px; border-radius: 16px; }
@@ -45,7 +47,7 @@
   .stack.s2 { inset: 0 10px -13px; }
 
   .book {
-    position: relative; width: min(1000px, 78vw); height: min(640px, calc(100vh - 210px)); min-height: 500px;
+    position: relative; width: min(1000px, 78vw); height: min(640px, calc(100vh - 230px)); min-height: 500px;
     display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); perspective: 2600px;
   }
   .page { position: relative; background: var(--page); min-height: 0; }
@@ -68,6 +70,7 @@
 
   /* Type */
   h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.12; margin: 0; }
+  h1, h2, h3, .toc .num, .toc .t, .big, .tab, .nub, .sip, .clip-label, .reopen, .sticky, .questions li::marker { letter-spacing: normal; word-spacing: normal; }
   a { color: var(--blue); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .epigraph { margin: 0 0 30px; max-width: 32ch; font-style: italic; }
   .epigraph span { background: linear-gradient(transparent 55%, var(--pink-soft) 55% 90%, transparent 90%); }
@@ -161,7 +164,7 @@
   .obj .ink { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#wobble); }
   .obj .fill { fill: var(--pink); transform: translate(4px, 3px); }
   .obj .fill-soft { fill: var(--pink-soft); transform: translate(4px, 3px); }
-  .mug { width: 130px; top: -78px; right: -86px; cursor: pointer; }
+  .mug { width: 170px; top: -104px; right: -112px; cursor: pointer; }
   /* Still by default; objects wiggle only while hovered */
   .obj:hover .ink, .tab:hover::after, .nub:hover::after, .nub:focus-visible::after, .sticky:hover::after { filter: url(#boil); }
   .mug:hover .steam path { animation: steam 2.6s ease-in-out infinite; }
@@ -173,7 +176,7 @@
   .sip { position: absolute; top: -6px; left: 40%; white-space: nowrap; transition: opacity .2s, transform .25s ease; font-family: "Young Serif", serif; color: var(--pink); font-size: 22px; opacity: 0; pointer-events: none; }
   .sip.show { animation: sip .8s ease-out; }
   @keyframes sip { 0% { opacity: 0; transform: translateY(6px) rotate(-6deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(4deg); } }
-  .plant { width: 150px; top: -92px; left: -102px; }
+  .plant { width: 195px; top: -122px; left: -134px; }
   .plant { cursor: pointer; }
   .plant:focus { outline: none; }
   .plant .leaves { transform-origin: 95px 100px; transition: transform .5s ease; }
@@ -207,8 +210,9 @@
     85%  { transform: translate(calc(var(--wx) * .86), calc(var(--wy) * .86 - 3px)) rotate(calc(var(--r) * .9)) scaleX(.1) scale(.85); opacity: .3; }
     100% { transform: translate(var(--wx), var(--wy)) rotate(var(--r)) scaleX(-.6) scale(.8); opacity: 0; }
   }
-  .pencil { width: 230px; bottom: -64px; left: -190px; transform: rotate(-24deg); transition: transform .4s ease; }
-  .pencil:hover { transform: rotate(-16deg) translateX(10px); }
+  .pencil { width: 230px; bottom: -64px; right: -190px; transform: scaleX(-1) rotate(-24deg); transition: transform .4s ease; }
+  .pencil:hover { transform: scaleX(-1) rotate(-16deg) translateX(10px); }
+  .pencil .fill, .pencil .fill-soft { transform: translate(-4px, 3px); } /* keep the ink offset going the same way as everything else once mirrored */
   .clip { width: 64px; top: -70px; left: 85%; transform: rotate(6deg); }
   .clip-back { z-index: auto; }
   .clip .wire-ink { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-linecap: round; transform: translate(2px, 1.5px); }
@@ -243,7 +247,7 @@
   .pin figcaption { margin-top: 6px; font-size: 13px; text-align: center; }
   .backside a { text-decoration-color: var(--blue); }
   .reopen { align-self: flex-start; margin-top: 20px; font: 19px "Young Serif", serif; }
-  .sticky { position: absolute; z-index: 3; right: -106px; bottom: -56px; width: 140px; height: 130px; padding: 18px 16px;
+  .sticky { position: absolute; z-index: 3; left: -106px; bottom: -56px; width: 140px; height: 130px; padding: 18px 16px;
     font: 22px/1.15 "Young Serif", serif; color: var(--blue); text-decoration: none; transform: rotate(6deg); transition: transform .3s; }
   .sticky::before { content: ""; position: absolute; inset: 0; background: var(--pink-soft); transform: translate(4px, 3px); z-index: -1; }
   .sticky::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); filter: url(#wobble); }
@@ -376,7 +380,7 @@
 </main>
 
 
-<script src="book.js?v=18"></script>
+<script src="book.js?v=20"></script>
 <script>
   // Mug: hover shows what a click will do; four sips empties it, one more click refills.
   (function () {

@@ -9,9 +9,9 @@
   const INTRO = `
     <h1>Hi, I'm Haley!</h1>
     <p class="bio">I'm an educator and researcher. Currently, I research K-12 computer science
-    education at Harvard's <a href="https://creativecomputing.gse.harvard.edu/">Creative Computing Lab</a>.
+    education at Harvard's <a href="https://creativecomputing.gse.harvard.edu/" target="_blank" rel="noopener">Creative Computing Lab</a>.
     I'm also a teaching fellow for a course about constructionism called
-    <a href="https://kbrennan.scholars.harvard.edu/courses#t550">Designing for Learning by Creating</a>.</p>
+    <a href="https://kbrennan.scholars.harvard.edu/courses#t550" target="_blank" rel="noopener">Designing for Learning by Creating</a>.</p>
     <p class="hint">Pick a chapter →</p>`;
 
   // Chapter contents are placeholders for now.
@@ -30,19 +30,19 @@
       right: `
         <article class="paper">
           <p class="tags"><span class="tag">molecular bio</span></p>
-          <h3><a href="https://doi.org/10.1002/1873-3468.70311">Protein disulfide isomerase dissolves and detoxifies oligomeric assemblies of amyloid beta peptide</a></h3>
+          <h3><a href="https://doi.org/10.1002/1873-3468.70311" target="_blank" rel="noopener">Protein disulfide isomerase dissolves and detoxifies oligomeric assemblies of amyloid beta peptide</a></h3>
           <p class="cite">Mele, A., Serrano, A., Zabala-Rodriguez, M.C., Evangelista, B.A., <span class="me">Lehew, H.</span>, Kovacevic, J.,
           Taylor, M., Tatulian, S.A. and Teter, K. (2026). <em>FEBS Lett.</em></p>
         </article>
         <article class="paper">
           <p class="tags"><span class="tag">clinical</span></p>
-          <h3><a href="https://doi.org/10.1097/rti.0000000000000623">Normative Values of Pediatric Thoracic Aortic Diameters Indexed to Body Surface Area Using Computed Tomography</a></h3>
+          <h3><a href="https://doi.org/10.1097/rti.0000000000000623" target="_blank" rel="noopener">Normative Values of Pediatric Thoracic Aortic Diameters Indexed to Body Surface Area Using Computed Tomography</a></h3>
           <p class="cite">Kocher MR, Waltz J, Collins H, Schoepf UJ, Tran T, Guruvadoo K, <span class="me">Lehew H</span>, Kabakus IM,
           Akkaya S, McBee MP, Gregg D, Zahergivar A, Burt JR. (2021). <em>J Thorac Imaging.</em></p>
         </article>`
     },
     { id: "writings", title: "Writings", pg: 24, ...SOON },
-    { id: "tools", title: "Tools", pg: 37, ...SOON },
+    { id: "teaching", title: "Teaching", pg: 37, ...SOON },
     {
       id: "connect", title: "Connect", pg: 42,
       left: `<p class="big">Let's build something together.</p>`,
@@ -50,15 +50,15 @@
         <ul class="links">
           <li>
             <svg class="icon icon--mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3.5 6.5 L12 13 L20.5 6.5" /></svg>
-            <a href="mailto:haley.lehew@gmail.com">haley.lehew@gmail.com</a>
+            <a href="mailto:haley.lehew@gmail.com">Email</a>
           </li>
           <li>
             <svg class="icon icon--linkedin" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" /><circle class="cut" cx="7" cy="7" r="1.8" /><rect class="cut" x="5.4" y="10" width="3.2" height="8.6" /><path class="cut" d="M11 10h3v1.4c.6-1 1.8-1.7 3.2-1.7 2.4 0 3.3 1.5 3.3 4v4.9h-3.2v-4.4c0-1.1-.3-1.9-1.4-1.9s-1.7.8-1.7 1.9v4.4H11z" /></svg>
-            <a href="https://www.linkedin.com/in/haleylehew/">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/haleylehew/" target="_blank" rel="noopener">LinkedIn</a>
           </li>
           <li>
             <svg class="icon icon--orcid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><circle class="cut" cx="7.6" cy="6.9" r="1.15" /><rect class="cut" x="6.8" y="9.2" width="1.6" height="8.2" /><path class="cut-line" d="M11.4 10 h2.3 c2.3 0 3.6 1.4 3.6 3.3 s-1.3 3.3 -3.6 3.3 h-2.3 z" /></svg>
-            <a href="https://orcid.org/0009-0007-1709-8584">ORCID</a>
+            <a href="https://orcid.org/0009-0007-1709-8584" target="_blank" rel="noopener">ORCID</a>
           </li>
         </ul>`
     }
