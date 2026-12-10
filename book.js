@@ -14,6 +14,12 @@
     <a href="https://kbrennan.scholars.harvard.edu/courses#t550" target="_blank" rel="noopener">Designing for Learning by Creating</a>.</p>
     <p class="hint">Pick a chapter →</p>`;
 
+  // Reading time, worked out from the text at ~230 words a minute.
+  const readTime = (w) => {
+    const words = w.body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.round(words / 230))} min read`;
+  };
+
   // Chapter contents are placeholders for now.
   const SOON = { left: `<p class="big">coming soon!</p>`, right: `` };
   const SECTIONS = [
@@ -41,7 +47,18 @@
           Akkaya S, McBee MP, Gregg D, Zahergivar A, Burt JR. (2021). <em>J Thorac Imaging.</em></p>
         </article>`
     },
-    { id: "writings", title: "Writings", pg: 24, ...SOON },
+    {
+      id: "writings", title: "Writings", pg: 24,
+      // previews; each opens as a full sheet (see writings.js)
+      left: (window.WRITINGS || []).map((w) => `
+        <article class="post">
+          <p class="post-date">${w.date} <span class="sep" aria-hidden="true">·</span> <span class="read-time">${readTime(w)}</span></p>
+          <h3><a href="#writings/${w.slug}">${w.title}</a></h3>
+          <p class="excerpt">${w.excerpt}</p>
+          <a class="more" href="#writings/${w.slug}">keep reading →</a>
+        </article>`).join(""),
+      right: ``
+    },
     { id: "teaching", title: "Teaching", pg: 37, ...SOON },
     {
       id: "connect", title: "Connect", pg: 42,
@@ -133,12 +150,80 @@
     setTimeout(() => book.classList.remove("turning", "turning-back"), 720);
   }
 
-  const fromHash = () => {
-    const id = location.hash.slice(1);
-    return id === ART || order(id) >= 0 ? id : null;
+  // Reader: a full sheet laid over the book for reading one piece of writing.
+  const reader = document.createElement("div");
+  reader.className = "reader";
+  reader.hidden = true;
+  reader.setAttribute("role", "dialog");
+  reader.setAttribute("aria-modal", "true");
+  reader.innerHTML = `
+    <div class="reader-paper">
+      <div class="reader-scroll" tabindex="-1">
+        <a class="reader-close" href="#writings">← back to Writings</a>
+        <article class="reader-body"></article>
+        <a class="reader-close reader-close--end" href="#writings">← back to Writings</a>
+      </div>
+    </div>`;
+  document.body.appendChild(reader);
+  reader.addEventListener("click", (e) => { if (e.target === reader) location.hash = "writings"; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !reader.hidden) location.hash = "writings"; });
+
+  function openReader(slug) {
+    const w = (window.WRITINGS || []).find((x) => x.slug === slug);
+    if (!w) return closeReader();
+    reader.setAttribute("aria-label", w.title);
+    reader.querySelector(".reader-body").innerHTML =
+      `<p class="post-date">${w.date} <span class="sep" aria-hidden="true">·</span> <span class="read-time">${readTime(w)}</span></p><h1>${w.title}</h1>${w.body}`;
+    reader.hidden = false;
+    reader.querySelector(".reader-scroll").scrollTop = 0;
+    document.title = `${w.title} · Haley Lehew`;
+    reader.querySelector(".reader-scroll").focus({ preventScroll: true }); // arrow keys / space scroll the sheet
+  }
+  function closeReader() { reader.hidden = true; }
+
+  const route = (animate) => {
+    const hash = location.hash.slice(1);
+    const [id, slug] = hash.split("/");
+    if (id === "writings" && slug) {
+      go("writings", animate && current !== "writings");
+      openReader(slug);
+      return;
+    }
+    const wasReading = !reader.hidden;
+    closeReader();
+    const target = id === ART || order(id) >= 0 ? id : null;
+    if (wasReading && target === current) document.title = `${SECTIONS[order(current)].title} · Haley Lehew`;
+    go(target, animate);
   };
-  window.addEventListener("hashchange", () => go(fromHash(), true));
-  go(fromHash(), false);
+  window.addEventListener("hashchange", () => route(true));
+  route(false);
+
+  // Email links: still try the visitor's mail app, but also copy the address
+  // and say so, so a click always does something even with no mail app set up.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    const address = a.getAttribute("href").slice(7).split("?")[0];
+    const fallback = () => {
+      const t = document.createElement("textarea");
+      t.value = address; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      t.remove();
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(address).catch(fallback);
+    else fallback();
+
+    const r = a.getBoundingClientRect();
+    const note = document.createElement("span");
+    note.className = "copied";
+    note.setAttribute("role", "status");
+    note.textContent = "email copied!";
+    note.style.left = `${r.left + r.width / 2}px`;
+    note.style.top = `${r.top}px`;
+    document.body.appendChild(note);
+    setTimeout(() => note.remove(), 1800);
+  });
 
   // Line boil: cycle the noise seed so outlines shimmer like hand-drawn animation.
   const boilers = [...document.querySelectorAll("[data-boil]")];
