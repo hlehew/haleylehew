@@ -63,7 +63,7 @@
     {
       id: "connect", title: "Connect", pg: 42,
       left: `
-        <p class="big">Connect with me irl or online! I'd love to chat about:</p>
+        <p class="big">I'd love to chat about:</p>
         <ul class="questions">
           <li>research interests</li>
           <li>teaching opportunities</li>
@@ -124,15 +124,16 @@
   function render(id) {
     const i = order(id);
     const s = SECTIONS[i];
+    const wrap = (html) => `<div class="fit">${html}</div>`;
     if (s) {
-      left.innerHTML = `<a class="back" href="#">← Contents</a>
-        <p class="kicker">Chapter ${i + 1}</p><h2>${s.title}</h2>${s.left}`;
-      right.innerHTML = s.right;
+      left.innerHTML = wrap(`<a class="back" href="#">← Contents</a>
+        <p class="kicker">Chapter ${i + 1}</p><h2>${s.title}</h2>${s.left}`);
+      right.innerHTML = wrap(s.right);
     } else {
-      left.innerHTML = INTRO;
-      right.innerHTML = TOC;
+      left.innerHTML = wrap(INTRO);
+      right.innerHTML = wrap(TOC);
     }
-    left.scrollTop = right.scrollTop = 0;
+    fitPages();
     const art = id === ART;
     book.dataset.view = s ? "chapter" : "home";
     document.body.dataset.view = art ? "back" : book.dataset.view;
@@ -144,6 +145,28 @@
     });
     document.title = art ? "Art & crochet · Haley Lehew" : s ? `${s.title} · Haley Lehew` : "Haley Lehew";
   }
+
+  // Pages never scroll: if a page's content is taller than the page, shrink it
+  // (text and all) just enough to fit. On phones the pages grow to fit instead.
+  function fitPages() {
+    [left, right].forEach((page) => {
+      const fit = page.querySelector(".fit");
+      if (!fit) return;
+      fit.style.zoom = 1;
+      if (narrow()) return;
+      const cs = getComputedStyle(page);
+      const room = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      let z = 1;
+      // Shrinking also makes lines wider (fewer line breaks), so step down until it fits.
+      for (let n = 0; n < 30 && fit.getBoundingClientRect().height > room + 1 && z > 0.5; n++) {
+        z = Math.max(0.5, Math.min(z - 0.02, z * room / fit.getBoundingClientRect().height));
+        fit.style.zoom = z;
+      }
+    });
+  }
+  let fitTimer;
+  window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitPages, 100); });
+  if (document.fonts) document.fonts.ready.then(fitPages); // web fonts change text size once loaded
 
   function go(id, animate) {
     if (id === current) return;
