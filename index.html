@@ -31,7 +31,7 @@
   }
   .defs { position: absolute; width: 0; height: 0; }
 
-  .desk { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 64px 3vw; overflow: hidden; }
+  .desk { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 110px 3vw 100px; overflow: hidden; }
   .book-wrap { position: relative; z-index: 2; transition: transform .6s cubic-bezier(.45,.05,.3,1); }
   /* Chapters: zoom out a little to make room for the tabs */
   body[data-view="chapter"] .book-wrap { transform: scale(.88); }
@@ -45,7 +45,7 @@
   .stack.s2 { inset: 0 10px -13px; }
 
   .book {
-    position: relative; width: min(1000px, 84vw); height: min(640px, calc(100vh - 130px)); min-height: 500px;
+    position: relative; width: min(1000px, 78vw); height: min(640px, calc(100vh - 210px)); min-height: 500px;
     display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); perspective: 2600px;
   }
   .page { position: relative; background: var(--page); min-height: 0; }
@@ -71,7 +71,7 @@
   a { color: var(--blue); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .epigraph { margin: 0 0 30px; max-width: 32ch; font-style: italic; }
   .epigraph span { background: linear-gradient(transparent 55%, var(--pink-soft) 55% 90%, transparent 90%); }
-  .toc-title { font-size: 50px; margin-bottom: 14px; display: inline-block; position: relative; }
+  .toc-title { font-size: clamp(34px, min(3.6vw, 5.6vh), 50px); margin-bottom: 14px; display: inline-block; position: relative; }
   .toc-title svg { position: absolute; left: -6px; bottom: -10px; width: 110%; height: 16px; overflow: visible; }
   .toc-title path { fill: none; stroke: var(--pink); stroke-width: 4; stroke-linecap: round; }
   .toc { list-style: none; margin: 0; padding: 0; }
@@ -86,7 +86,7 @@
   .toc-later .t { font-family: "Courier Prime", monospace; font-style: italic; font-size: 20px; }
 
   .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--pink); margin: 0 0 10px; }
-  .page-inner h1 { font-size: 54px; margin-bottom: 20px; }
+  .page-inner h1 { font-size: clamp(36px, min(4vw, 6.2vh), 56px); margin-bottom: 20px; }
   .page-inner h2 { font-size: 46px; margin-bottom: 18px; }
   .entry { padding: 16px 0 6px; border-top: 2px dashed var(--pink-soft); }
   .entry h3 { font-size: 20px; margin: 6px 0 6px; }
@@ -99,7 +99,8 @@
   .questions li { margin-bottom: 6px; }
   .questions li::marker { color: var(--pink); font-family: "Young Serif", serif; }
   .note { color: var(--pink); font-style: italic; border-left: 3px solid var(--pink); padding-left: 12px; }
-  .hint { color: var(--pink); font-style: italic; }
+  .hint { color: var(--pink); font-style: italic; font-size: 18px; }
+  .bio { font-size: clamp(15px, min(1.45vw, 2.3vh), 20px); line-height: 1.65; }
   .big { font-family: "Young Serif", serif; font-size: 26px; line-height: 1.25; }
   .links { list-style: none; padding: 0; font-size: 18px; }
   .links li { margin-bottom: 8px; }
@@ -110,7 +111,7 @@
   .book[data-view="chapter"] .page--right .page-inner { padding-top: 132px; }
 
   /* Thumb-index tabs, tucked behind the left-hand pages; they slide out only inside a chapter */
-  .tabs { position: absolute; top: 30px; left: -128px; display: flex; flex-direction: column; gap: 7px; z-index: -1;
+  .tabs { position: absolute; top: 90px; left: -128px; display: flex; flex-direction: column; gap: 7px; z-index: -1;
     opacity: 0; transform: translateX(90px); pointer-events: none; transition: opacity .3s, transform .5s cubic-bezier(.45,.05,.3,1); }
   body[data-view="chapter"] .tabs { opacity: 1; transform: none; pointer-events: auto; transition-delay: .15s; }
   .tab { position: relative; display: block; width: 150px; padding: 7px 58px 7px 10px; text-align: right; font: 17px/1.2 "Young Serif", serif;
@@ -124,7 +125,7 @@
   .tab--home { font-style: italic; }
 
   /* Home spread: tab tips peeking out from behind the right edge; hover pulls one out */
-  .nubs { position: absolute; top: 46px; right: -44px; display: flex; flex-direction: column; gap: 9px;
+  .nubs { position: absolute; top: 96px; right: -44px; display: flex; flex-direction: column; gap: 9px;
     transition: opacity .3s, transform .5s cubic-bezier(.45,.05,.3,1); }
   body[data-view="chapter"] .nubs { opacity: 0; transform: translateX(-40px); pointer-events: none; }
   .nub { position: relative; display: block; width: 150px; padding: 7px 10px; text-align: right; font: 17px/1.2 "Young Serif", serif;
@@ -139,23 +140,58 @@
   .obj .ink { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#wobble); }
   .obj .fill { fill: var(--pink); transform: translate(4px, 3px); }
   .obj .fill-soft { fill: var(--pink-soft); transform: translate(4px, 3px); }
-  .mug { width: 130px; top: 2%; right: 1.5%; cursor: pointer; }
-  .mug .steam path { animation: steam 2.6s ease-in-out infinite; }
+  .mug { width: 130px; top: -78px; right: -86px; cursor: pointer; }
+  /* Still by default; objects wiggle only while hovered */
+  .obj:hover .ink, .tab:hover::after, .nub:hover::after, .nub:focus-visible::after, .sticky:hover::after { filter: url(#boil); }
+  .mug:hover .steam path { animation: steam 2.6s ease-in-out infinite; }
   .mug .steam path:nth-child(2) { animation-delay: .5s; }
   .mug .steam path:nth-child(3) { animation-delay: 1s; }
   @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
   .mug.empty .coffee { fill: transparent; }
   .mug.empty .steam { display: none; }
-  .sip { position: absolute; top: -6px; left: 40%; font-family: "Young Serif", serif; color: var(--pink); font-size: 22px; opacity: 0; pointer-events: none; }
+  .sip { position: absolute; top: -6px; left: 40%; white-space: nowrap; transition: opacity .2s, transform .25s ease; font-family: "Young Serif", serif; color: var(--pink); font-size: 22px; opacity: 0; pointer-events: none; }
+  .mug:hover .sip, .mug:focus-visible .sip { opacity: 1; transform: translateY(-8px) rotate(-4deg); }
   .sip.show { animation: sip .8s ease-out; }
   @keyframes sip { 0% { opacity: 0; transform: translateY(6px) rotate(-6deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(4deg); } }
-  .plant { width: 150px; top: 4%; left: 2%; }
+  .plant { width: 150px; top: -92px; left: -102px; }
   .plant .leaves { transform-origin: 95px 100px; transition: transform .5s ease; }
   .plant:hover .leaves { transform: rotate(9deg); }
-  .pencil { width: 230px; bottom: 6%; left: 1%; transform: rotate(-24deg); transition: transform .4s ease; }
+  .pencil { width: 230px; bottom: -64px; left: -190px; transform: rotate(-24deg); transition: transform .4s ease; }
   .pencil:hover { transform: rotate(-16deg) translateX(10px); }
-  .clip { width: 46px; top: 3%; left: 47%; transform: rotate(14deg); }
-  .sticky { position: absolute; z-index: 3; right: 2.5%; bottom: 6%; width: 140px; height: 130px; padding: 18px 16px;
+  .clip { width: 64px; top: -70px; left: 85%; transform: rotate(6deg); }
+  .clip-back { z-index: auto; }
+  .clip .wire-ink { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-linecap: round; transform: translate(2px, 1.5px); }
+  .book-wrap:has(.clip-front:hover) .clip .ink, .book-wrap:has(.clip-back:hover) .clip .ink { filter: url(#boil); }
+  .clip { cursor: pointer; }
+  .clip-front:focus { outline: none; }
+  .clip-label { position: absolute; right: calc(15% + 6px); top: -52px; z-index: 4; font: 21px "Young Serif", serif; color: var(--pink);
+    white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(6px) rotate(-5deg); transition: opacity .2s, transform .25s ease; }
+  .book-wrap:has(.clip-front:hover) .clip-label, .book-wrap:has(.clip-back:hover) .clip-label, .book-wrap:has(.clip-front:focus-visible) .clip-label {
+    opacity: 1; transform: translateY(0) rotate(-5deg); }
+
+  /* Closed book: the open spread squeezes shut and the back cover flips in */
+  .hatch, .cover, .cover-line, .stack, .book, .clip { transition: opacity .3s ease, scale .45s cubic-bezier(.45,.05,.3,1); }
+  body[data-view="back"] :is(.hatch, .cover, .cover-line, .stack, .book, .clip, .clip-label, .nubs) { opacity: 0; scale: .5 1; pointer-events: none; }
+  .backside { position: absolute; top: -8px; bottom: -12px; left: 25%; width: 50%; z-index: 2; opacity: 0; pointer-events: none;
+    transform: perspective(1400px) rotateY(80deg); transition: opacity .2s ease, transform .55s cubic-bezier(.3,.1,.3,1); }
+  body[data-view="back"] .backside { opacity: 1; pointer-events: auto; transform: none; transition-delay: .3s; }
+  .back-hatch { position: absolute; inset: 0; transform: translate(-18px, 20px); border-radius: 14px; opacity: .55; filter: url(#wobble);
+    background: repeating-linear-gradient(45deg, var(--blue) 0 1.6px, transparent 1.6px 8px); }
+  .back-cover { position: relative; height: 100%; overflow-y: auto; padding: 34px 34px 22px; display: flex; flex-direction: column; border-radius: 16px 8px 8px 16px;
+    background: var(--pink); box-shadow: inset -16px 0 0 rgba(43, 57, 194, .16); scrollbar-width: thin; }
+  .back-cover::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); border-radius: inherit; filter: url(#wobble); pointer-events: none; }
+  .backside h2 { font-size: clamp(30px, min(3vw, 5vh), 42px); }
+  .back-sub { margin: 4px 0 24px; font-style: italic; }
+  .pins { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 30px 22px; padding-top: 8px; }
+  .pin { position: relative; display: flex; flex-direction: column; margin: 0; padding: 10px 10px 8px; background: var(--page); transform: rotate(var(--r, -2deg)); }
+  .pin::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); filter: url(#wobble); pointer-events: none; }
+  .pin::before { content: ""; position: absolute; top: -11px; left: 50%; width: 60px; height: 20px; margin-left: -30px; z-index: 2;
+    background: rgba(255, 203, 194, .9); border: 1.5px solid rgba(43, 57, 194, .4); transform: rotate(calc(var(--r, -2deg) * -2)); }
+  .pin div { flex: 1; min-height: 150px; display: grid; place-items: center; padding: 8px; border: 2px dashed var(--pink); color: var(--pink); font-size: 13px; text-align: center; }
+  .pin figcaption { margin-top: 6px; font-size: 13px; text-align: center; }
+  .backside a { text-decoration-color: var(--blue); }
+  .reopen { align-self: flex-start; margin-top: 20px; font: 19px "Young Serif", serif; }
+  .sticky { position: absolute; z-index: 3; right: -106px; bottom: -56px; width: 140px; height: 130px; padding: 18px 16px;
     font: 22px/1.15 "Young Serif", serif; color: var(--blue); text-decoration: none; transform: rotate(6deg); transition: transform .3s; }
   .sticky::before { content: ""; position: absolute; inset: 0; background: var(--pink-soft); transform: translate(4px, 3px); z-index: -1; }
   .sticky::after { content: ""; position: absolute; inset: 0; border: var(--w) solid var(--blue); filter: url(#wobble); }
@@ -163,21 +199,22 @@
   .sticky small { display: block; margin-top: 8px; font: italic 13px "Courier Prime", monospace; }
 
 
-  @media (max-width: 1180px) { .plant, .pencil, .clip { display: none; } .book { width: min(1000px, 80vw); } .mug { width: 120px; top: 1%; right: 2%; } .sticky { display: none; } }
   @media (max-width: 760px) {
-    .desk { padding: 40px 14px 70px; place-items: start center; }
+    .desk { padding: 70px 14px 70px; place-items: start center; }
     .book { grid-template-columns: 1fr; height: auto; min-height: 0; }
     .page { border-radius: 10px 10px 16px 16px !important; }
     .page::after { display: none; }
     .page { min-height: 0; }
     .book[data-view="chapter"] .page--left { border-radius: 10px 10px 0 0 !important; }
     .book[data-view="chapter"] .page--right { border-radius: 0 0 16px 16px !important; }
-    .tabs, .nubs { display: none; }
+    .tabs, .nubs, .plant, .pencil, .mug, .sticky { display: none; }
+    .clip { width: 52px; top: -58px; left: 76%; }
+    .backside { left: 0; width: 100%; top: 0; bottom: auto; min-height: 80vh; }
+    .back-cover { height: auto; min-height: 80vh; }
     body[data-view="chapter"] .book-wrap { transform: none; }
     .book[data-view="chapter"] .page--right .page-inner { padding-top: 8px; }
     .page-inner { height: auto; padding: 32px 24px; }
     .back { display: inline-block; margin-bottom: 18px; }
-    .obj { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -185,54 +222,17 @@
 <body>
 <svg class="defs" aria-hidden="true">
   <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="2" />
+    <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <!-- same wobble, but the noise changes over time: used only on hover -->
+  <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="2" data-boil />
     <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
   </filter>
 </svg>
 
 <main class="desk">
-  <!-- plant, top-down -->
-  <svg class="obj plant" viewBox="0 0 190 190" aria-hidden="true">
-    <circle class="fill-soft" cx="95" cy="100" r="54" />
-    <circle class="ink" cx="95" cy="100" r="54" />
-    <circle class="ink" cx="95" cy="100" r="44" />
-    <g class="leaves">
-      <g transform="rotate(0 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z M95 92 L95 24"/></g>
-      <g transform="rotate(72 95 100)"><path class="fill" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z"/><path class="ink" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z M95 92 L95 30"/></g>
-      <g transform="rotate(144 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z M95 92 L95 26"/></g>
-      <g transform="rotate(216 95 100)"><path class="fill" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z"/><path class="ink" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z M95 92 L95 34"/></g>
-      <g transform="rotate(288 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z M95 92 L95 28"/></g>
-    </g>
-  </svg>
-
-  <!-- paperclip -->
-  <svg class="obj clip" viewBox="0 0 46 110" aria-hidden="true">
-    <path class="ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18 a13 13 0 0 0 -26 0 V92 a15 15 0 0 0 30 0 V40" />
-  </svg>
-
-  <!-- mug, top-down; click to sip -->
-  <div class="obj mug" role="button" tabindex="0" aria-label="Coffee mug. Click to take a sip.">
-    <svg viewBox="0 0 170 150">
-      <g class="steam ink"><path d="M62 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M80 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M98 44 q-9 -10 0 -20 q9 -10 0 -20" /></g>
-      <path class="ink" d="M120 78 h20 a18 18 0 0 1 0 36 h-20" />
-      <circle class="coffee fill" cx="80" cy="96" r="36" />
-      <circle class="ink" cx="80" cy="96" r="46" />
-      <circle class="ink" cx="80" cy="96" r="36" />
-    </svg>
-    <span class="sip">sip!</span>
-  </div>
-
-  <!-- pencil -->
-  <svg class="obj pencil" viewBox="0 0 300 44" aria-hidden="true">
-    <rect class="fill" x="34" y="8" width="226" height="28" />
-    <path class="ink" d="M34 8 H260 V36 H34 Z M34 17 H260 M34 27 H260" />
-    <path class="ink" d="M34 8 L2 22 L34 36" />
-    <path class="ink" d="M2 22 L12 18 L12 26 Z" style="fill: var(--blue)" />
-    <path class="ink" d="M260 6 H278 V38 H260 M266 6 V38 M272 6 V38" />
-    <path class="fill-soft" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
-    <path class="ink" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
-  </svg>
-
   <div class="book-wrap">
     <div class="hatch"></div>
     <nav class="nubs" id="nubs" aria-label="Chapters"></nav>
@@ -243,32 +243,106 @@
 
     <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
 
+    <!-- paperclip, clipped onto the right page: the outer loop sits behind the paper... -->
+    <svg class="obj clip clip-back" viewBox="0 0 46 110" aria-hidden="true">
+      <path class="wire-ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18 a13 13 0 0 0 -26 0 V92 a15 15 0 0 0 30 0 V40" /><path class="ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18 a13 13 0 0 0 -26 0 V92 a15 15 0 0 0 30 0 V40" />
+    </svg>
+
     <div class="book" id="book">
       <section class="page page--left"><div class="page-inner" id="left"></div></section>
       <section class="page page--right" aria-live="polite"><div class="page-inner" id="right"></div></section>
       <div class="leaf" aria-hidden="true"></div>
     </div>
-  </div>
 
-  <a class="sticky" href="#connect">say hi →<small>(chapter 5)</small></a>
+    <!-- ...and the inner loop sits in front of it -->
+    <svg class="obj clip clip-front" viewBox="0 0 46 110" role="button" tabindex="0" aria-label="Got art? Close the book to see art and crochet.">
+      <path class="wire-ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18" /><path class="ink" d="M14 30 V88 a10 10 0 0 0 20 0 V18" />
+    </svg>
+    <span class="clip-label" aria-hidden="true">got art? :)</span>
+
+    <!-- back cover, shown when the paperclip closes the book -->
+    <section class="backside" id="back" aria-label="Back cover: art and crochet" aria-hidden="true">
+      <div class="back-hatch"></div>
+      <div class="back-cover">
+        <div class="pins">
+          <figure class="pin" style="--r:-3deg"><div>crochet photo</div><figcaption>crochet</figcaption></figure>
+          <figure class="pin" style="--r:2.5deg"><div>art photo</div><figcaption>art</figcaption></figure>
+          <figure class="pin" style="--r:1.5deg"><div>art photo</div><figcaption>art</figcaption></figure>
+          <figure class="pin" style="--r:-2deg"><div>crochet photo</div><figcaption>crochet</figcaption></figure>
+        </div>
+        <a class="reopen" href="#">← back to reading</a>
+      </div>
+    </section>
+
+    <!-- plant, top-down -->
+    <svg class="obj plant" viewBox="0 0 190 190" aria-hidden="true">
+      <circle class="fill-soft" cx="95" cy="100" r="54" />
+      <circle class="ink" cx="95" cy="100" r="54" />
+      <circle class="ink" cx="95" cy="100" r="44" />
+      <g class="leaves">
+        <g transform="rotate(0 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 10 C 110 30, 120 70, 95 100Z M95 92 L95 24"/></g>
+        <g transform="rotate(72 95 100)"><path class="fill" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z"/><path class="ink" d="M95 100 C 72 72, 82 36, 95 18 C 108 36, 118 72, 95 100Z M95 92 L95 30"/></g>
+        <g transform="rotate(144 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 12 C 110 30, 120 70, 95 100Z M95 92 L95 26"/></g>
+        <g transform="rotate(216 95 100)"><path class="fill" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z"/><path class="ink" d="M95 100 C 74 74, 84 40, 95 22 C 106 40, 116 74, 95 100Z M95 92 L95 34"/></g>
+        <g transform="rotate(288 95 100)"><path class="fill" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z"/><path class="ink" d="M95 100 C 70 70, 80 30, 95 14 C 110 30, 120 70, 95 100Z M95 92 L95 28"/></g>
+      </g>
+    </svg>
+
+    <!-- mug, top-down; click to sip -->
+    <div class="obj mug" role="button" tabindex="0" aria-label="Coffee mug. Click to take a sip.">
+      <svg viewBox="0 0 170 150">
+        <g class="steam ink"><path d="M62 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M80 44 q-9 -10 0 -20 q9 -10 0 -20" /><path d="M98 44 q-9 -10 0 -20 q9 -10 0 -20" /></g>
+        <path class="ink" d="M120 78 h20 a18 18 0 0 1 0 36 h-20" />
+        <circle class="coffee fill" cx="80" cy="96" r="36" />
+        <circle class="ink" cx="80" cy="96" r="46" />
+        <circle class="ink" cx="80" cy="96" r="36" />
+      </svg>
+      <span class="sip">sip!</span>
+    </div>
+
+    <!-- pencil -->
+    <svg class="obj pencil" viewBox="0 0 300 44" aria-hidden="true">
+      <rect class="fill" x="34" y="8" width="226" height="28" />
+      <path class="ink" d="M34 8 H260 V36 H34 Z M34 17 H260 M34 27 H260" />
+      <path class="ink" d="M34 8 L2 22 L34 36" />
+      <path class="ink" d="M2 22 L12 18 L12 26 Z" style="fill: var(--blue)" />
+      <path class="ink" d="M260 6 H278 V38 H260 M266 6 V38 M272 6 V38" />
+      <path class="fill-soft" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
+      <path class="ink" d="M278 8 H292 a6 6 0 0 1 6 6 V30 a6 6 0 0 1 -6 6 H278 Z" />
+    </svg>
+
+    <a class="sticky" href="#connect">say hi →</a>
+  </div>
 </main>
 
 
-<script src="book.js?v=3"></script>
+<script src="book.js?v=10"></script>
 <script>
-  // Mug: four sips, then it's empty; click again to refill.
+  // Mug: hover shows what a click will do; four sips empties it, one more click refills.
   (function () {
     const mug = document.querySelector(".mug");
     const sip = mug.querySelector(".sip");
     let sips = 0;
-    function drink() {
-      if (mug.classList.contains("empty")) { mug.classList.remove("empty"); sips = 0; sip.textContent = "refill"; }
-      else { sips++; sip.textContent = sips >= 4 ? "all gone" : "sip!"; if (sips >= 4) mug.classList.add("empty"); }
+    const idle = () => { sip.textContent = mug.classList.contains("empty") ? "refill?" : "sip!"; };
+    function flash(text) {
+      sip.textContent = text;
       sip.classList.remove("show"); void sip.offsetWidth; sip.classList.add("show");
+      setTimeout(idle, 800);
+    }
+    function drink() {
+      if (mug.classList.contains("empty")) { mug.classList.remove("empty"); sips = 0; flash("refilled!"); }
+      else if (++sips >= 4) { mug.classList.add("empty"); flash("all gone"); }
+      else flash("sip!");
     }
     mug.addEventListener("click", drink);
     mug.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drink(); } });
   })();
+
+  // Paperclip: closes the book to show the back cover.
+  document.querySelectorAll(".clip").forEach((clip) => {
+    clip.addEventListener("click", () => { location.hash = "art"; });
+    clip.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.hash = "art"; } });
+  });
 </script>
 </body>
 </html>
