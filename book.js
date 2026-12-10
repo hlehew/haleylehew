@@ -48,8 +48,18 @@
       left: `<p class="big">Let's build something together.</p>`,
       right: `
         <ul class="links">
-          <li><a href="mailto:haley.lehew@gmail.com">haley.lehew@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/haleylehew/">LinkedIn</a></li>
+          <li>
+            <svg class="icon icon--mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3.5 6.5 L12 13 L20.5 6.5" /></svg>
+            <a href="mailto:haley.lehew@gmail.com">haley.lehew@gmail.com</a>
+          </li>
+          <li>
+            <svg class="icon icon--linkedin" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" /><circle class="cut" cx="7" cy="7" r="1.8" /><rect class="cut" x="5.4" y="10" width="3.2" height="8.6" /><path class="cut" d="M11 10h3v1.4c.6-1 1.8-1.7 3.2-1.7 2.4 0 3.3 1.5 3.3 4v4.9h-3.2v-4.4c0-1.1-.3-1.9-1.4-1.9s-1.7.8-1.7 1.9v4.4H11z" /></svg>
+            <a href="https://www.linkedin.com/in/haleylehew/">LinkedIn</a>
+          </li>
+          <li>
+            <svg class="icon icon--orcid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><circle class="cut" cx="7.6" cy="6.9" r="1.15" /><rect class="cut" x="6.8" y="9.2" width="1.6" height="8.2" /><path class="cut-line" d="M11.4 10 h2.3 c2.3 0 3.6 1.4 3.6 3.3 s-1.3 3.3 -3.6 3.3 h-2.3 z" /></svg>
+            <a href="https://orcid.org/0009-0007-1709-8584">ORCID</a>
+          </li>
         </ul>`
     }
   ];

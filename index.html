@@ -103,7 +103,14 @@
   .bio { font-size: clamp(15px, min(1.45vw, 2.3vh), 20px); line-height: 1.65; }
   .big { font-family: "Young Serif", serif; font-size: 26px; line-height: 1.25; }
   .links { list-style: none; padding: 0; font-size: 18px; }
-  .links li { margin-bottom: 8px; }
+  .links li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .icon { flex: none; width: 24px; height: 24px; }
+  .icon--mail { fill: var(--pink-soft); stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .icon--linkedin { fill: var(--blue); }
+  .icon--linkedin .cut { fill: var(--page); }
+  .icon--orcid { fill: var(--blue); }
+  .icon--orcid .cut { fill: var(--page); }
+  .icon--orcid .cut-line { fill: none; stroke: var(--page); stroke-width: 1.6; }
   .back { display: none; }
   /* Research: one entry per paper, title large, full citation underneath */
   .paper { padding: 0 0 18px; }
@@ -164,7 +171,6 @@
   .mug.empty .coffee { fill: transparent; }
   .mug.empty .steam { display: none; }
   .sip { position: absolute; top: -6px; left: 40%; white-space: nowrap; transition: opacity .2s, transform .25s ease; font-family: "Young Serif", serif; color: var(--pink); font-size: 22px; opacity: 0; pointer-events: none; }
-  .mug:hover .sip, .mug:focus-visible .sip { opacity: 1; transform: translateY(-8px) rotate(-4deg); }
   .sip.show { animation: sip .8s ease-out; }
   @keyframes sip { 0% { opacity: 0; transform: translateY(6px) rotate(-6deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(4deg); } }
   .plant { width: 150px; top: -92px; left: -102px; }
@@ -370,7 +376,7 @@
 </main>
 
 
-<script src="book.js?v=16"></script>
+<script src="book.js?v=18"></script>
 <script>
   // Mug: hover shows what a click will do; four sips empties it, one more click refills.
   (function () {
